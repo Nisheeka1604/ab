@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Successful</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container success-container">
+    <div class="success-message">
+      <h1>🎉 Appointment Booked Successfully!</h1>
+      <p>Your appointment has been confirmed. We've sent a confirmation to your email.</p>
+      <div class="action-buttons">
+        <a href="{{ url_for('index') }}" class="button">Back to Home</a>
+        <a href="{{ url_for('view_appointments') }}" class="button secondary">View All Appointments</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

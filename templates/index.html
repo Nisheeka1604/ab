@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointment Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Appointment Booking</h1>
+    <p class="subtitle">Book your appointment for salon, doctor, or studio.</p>
+
+    <form method="POST" action="/">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="service_type">Service Type</label>
+      <select id="service_type" name="service_type" required>
+        <option value="">-- Select Service --</option>
+        <option value="Salon">Salon</option>
+        <option value="Doctor">Doctor</option>
+        <option value="Studio">Studio</option>
+      </select>
+
+      <div class="row">
+        <div class="column">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div class="column">
+          <label for="time">Preferred Time</label>
+          <input type="time" id="time" name="time" required>
+        </div>
+      </div>
+
+      <label for="notes">Additional Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="e.g., Haircut only, follow-up checkup, etc."></textarea>
+
+      <button type="submit">Book Appointment</button>
+    </form>
+
+    <a class="link" href="/appointments">View All Appointments</a>
+  </div>
+</body>
+</html>

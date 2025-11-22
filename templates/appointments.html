@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>All Appointments</h1>
+    
+    <div class="appointments-list">
+      {% if appointments %}
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Contact</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appt in appointments %}
+            <tr>
+              <td>{{ appt.name }}</td>
+              <td>{{ appt.service_type }}</td>
+              <td>{{ appt.date.strftime('%Y-%m-%d') }}</td>
+              <td>{{ appt.time.strftime('%I:%M %p') }}</td>
+              <td>
+                {{ appt.phone }}<br>
+                {{ appt.email }}
+              </td>
+              <td>{{ appt.notes or '-' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No appointments found.</p>
+      {% endif %}
+    </div>
+
+    <a class="button" href="{{ url_for('index') }}">Book Another Appointment</a>
+  </div>
+</body>
+</html>
